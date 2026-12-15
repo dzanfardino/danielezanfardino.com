@@ -10,6 +10,22 @@ export const profile = {
     "Product-oriented Engineering Leader with experience building and evolving business-critical software platforms in the utilities sector. Currently leading seven senior software engineers at Facile.it, with responsibility for people development, performance, technical direction, prioritisation and delivery. Combines a strong backend engineering background with pragmatic people leadership and close collaboration with Product, Business and Operations. Experienced in distributing technical ownership through domain-oriented groups and informal technical leads, while maintaining alignment across the team. Actively exploring AI coding agents to improve SDLC.",
 };
 
+/** Verified facts surfaced for scannability — no invented metrics. */
+export const focusPoints = [
+  {
+    label: "Team",
+    text: "Leads seven senior software engineers at Facile.it.",
+  },
+  {
+    label: "Platform",
+    text: "Led the redesign/rewrite and contributed to rollout across hundreds of stores.",
+  },
+  {
+    label: "Focus",
+    text: "Delivery, stakeholder alignment, and team effectiveness.",
+  },
+];
+
 export type Role = {
   title: string;
   company: string;

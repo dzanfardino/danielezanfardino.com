@@ -29,11 +29,11 @@ export default function BlogIndexPage() {
       <div className="absolute inset-0 site-grain" aria-hidden />
       <SiteHeader />
 
-      <div className="relative mx-auto max-w-3xl px-6 pb-24 pt-28 sm:px-10 lg:px-0">
-        <p className="font-[family-name:var(--font-display)] text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pine)]">
+      <div className="relative site-shell max-w-3xl pb-24 pt-28">
+        <p className="font-[family-name:var(--font-display)] text-xs font-bold uppercase tracking-[0.2em] text-[var(--ember-deep)]">
           Writing
         </p>
-        <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-bold tracking-[-0.03em] text-[var(--ink)] sm:text-5xl">
+        <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-[-0.03em] text-[var(--ink)] sm:text-5xl">
           Blog
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-[var(--ink-soft)]">
@@ -43,22 +43,8 @@ export default function BlogIndexPage() {
         {posts.length === 0 ? (
           <div className="mt-14 border-t border-[var(--line)] pt-10">
             <p className="text-lg leading-relaxed text-[var(--ink-soft)]">
-              Nothing published yet. Add a Markdown file under{" "}
-              <code className="rounded bg-black/[0.04] px-1.5 py-0.5 text-[0.95em]">
-                content/blog
-              </code>
-              , set front matter (`title`, `date`, `summary`), and leave{" "}
-              <code className="rounded bg-black/[0.04] px-1.5 py-0.5 text-[0.95em]">
-                draft
-              </code>{" "}
-              off or `false`.
-            </p>
-            <p className="mt-4 text-[var(--ink-soft)]">
-              See{" "}
-              <code className="rounded bg-black/[0.04] px-1.5 py-0.5 text-[0.95em]">
-                content/blog/_example-draft.md
-              </code>{" "}
-              for a template (drafts stay unpublished).
+              No posts yet. New writing on engineering leadership will appear
+              here soon.
             </p>
           </div>
         ) : (
@@ -72,7 +58,7 @@ export default function BlogIndexPage() {
                   <p className="text-sm font-medium text-[var(--ink-soft)]">
                     {formatDate(post.date)}
                   </p>
-                  <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-[-0.02em] text-[var(--ink)] transition group-hover:text-[var(--pine-deep)]">
+                  <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold tracking-[-0.02em] text-[var(--ink)] transition group-hover:text-[var(--ember-deep)]">
                     {post.title}
                   </h2>
                   {post.summary ? (

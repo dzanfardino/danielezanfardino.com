@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Syne, Source_Serif_4 } from "next/font/google";
+import { Archivo, Sora } from "next/font/google";
 import "./globals.css";
 
-const display = Syne({
+const display = Archivo({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["600", "700", "800"],
 });
 
-const body = Source_Serif_4({
+const body = Sora({
   variable: "--font-body",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {

@@ -18,23 +18,20 @@ function formatDate(date: string) {
 
 export function Writing({ posts }: WritingProps) {
   return (
-    <section
-      id="writing"
-      className="relative border-t border-[var(--line)] px-6 py-20 sm:px-10 sm:py-24 lg:px-14"
-    >
-      <div className="mx-auto max-w-7xl">
+    <section id="writing" className="relative border-t border-[var(--line)] py-20 sm:py-24">
+      <div className="site-shell">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-[family-name:var(--font-display)] text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pine)]">
+            <p className="font-[family-name:var(--font-display)] text-xs font-bold uppercase tracking-[0.2em] text-[var(--ember-deep)]">
               Writing
             </p>
-            <h2 className="mt-3 max-w-2xl font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em] text-[var(--ink)] sm:text-4xl">
+            <h2 className="mt-3 max-w-2xl font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-[-0.03em] text-[var(--ink)] sm:text-4xl">
               Notes on engineering leadership
             </h2>
           </div>
           <Link
             href="/blog"
-            className="text-sm font-semibold text-[var(--pine-deep)] underline decoration-[var(--fog)] underline-offset-4 transition hover:decoration-[var(--pine)]"
+            className="text-sm font-semibold text-[var(--ember-deep)] underline decoration-[var(--fog)] underline-offset-4 transition hover:decoration-[var(--ember)]"
           >
             All posts
           </Link>
@@ -42,14 +39,11 @@ export function Writing({ posts }: WritingProps) {
 
         {posts.length === 0 ? (
           <p className="mt-10 max-w-2xl text-lg leading-relaxed text-[var(--ink-soft)]">
-            No posts published yet. New articles go in{" "}
-            <code className="rounded bg-black/[0.04] px-1.5 py-0.5 text-[0.95em]">
-              content/blog
-            </code>{" "}
-            as Markdown files.
+            New posts coming soon. Check back for notes on delivery, teams, and
+            platform work.
           </p>
         ) : (
-          <ul className="mt-12 space-y-0">
+          <ul className="mt-12">
             {posts.slice(0, 3).map((post) => (
               <li
                 key={post.slug}
@@ -59,7 +53,7 @@ export function Writing({ posts }: WritingProps) {
                   <p className="text-sm font-medium text-[var(--ink-soft)]">
                     {formatDate(post.date)}
                   </p>
-                  <h3 className="mt-2 font-[family-name:var(--font-display)] text-xl font-semibold tracking-[-0.02em] text-[var(--ink)] transition group-hover:text-[var(--pine-deep)] sm:text-2xl">
+                  <h3 className="mt-2 font-[family-name:var(--font-display)] text-xl font-bold tracking-[-0.02em] text-[var(--ink)] transition group-hover:text-[var(--ember-deep)] sm:text-2xl">
                     {post.title}
                   </h3>
                   {post.summary ? (

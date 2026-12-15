@@ -13,10 +13,10 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#1b6b58",
-          color: "#f3f7fa",
-          fontSize: 18,
-          fontWeight: 700,
+          background: "#12141a",
+          color: "#f0f1f3",
+          fontSize: 16,
+          fontWeight: 800,
         }}
       >
         DZ

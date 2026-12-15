@@ -3,17 +3,21 @@
 @tailwind utilities;
 
 :root {
-  --ink: #10151c;
-  --ink-soft: #2a3440;
-  --mist: #e6eef4;
-  --fog: #c8d6e0;
-  --paper: #f3f7fa;
-  --pine: #1b6b58;
-  --pine-deep: #114538;
-  --glow: rgba(27, 107, 88, 0.18);
-  --line: rgba(16, 21, 28, 0.12);
+  --ink: #12141a;
+  --ink-soft: #3a404c;
+  --paper: #f0f1f3;
+  --panel: #e4e6ea;
+  --ember: #d35400;
+  --ember-deep: #a34000;
+  --line: rgba(18, 20, 26, 0.14);
+  --glow: rgba(211, 84, 0, 0.16);
   --background: var(--paper);
   --foreground: var(--ink);
+  /* legacy aliases used in components during transition */
+  --pine: var(--ember);
+  --pine-deep: var(--ember-deep);
+  --fog: #c5c9d1;
+  --mist: #dfe2e7;
 }
 
 html {
@@ -23,33 +27,54 @@ html {
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-body), Georgia, serif;
+  font-family: var(--font-body), "Segoe UI", sans-serif;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--pine) 28%, white);
+  background: color-mix(in srgb, var(--ember) 32%, white);
   color: var(--ink);
+}
+
+.site-shell {
+  @apply mx-auto w-full max-w-6xl px-6 sm:px-8 lg:px-10;
 }
 
 .site-atmosphere {
   background:
-    radial-gradient(ellipse 90% 70% at 12% 8%, rgba(200, 214, 224, 0.85), transparent 55%),
-    radial-gradient(ellipse 70% 55% at 88% 18%, rgba(27, 107, 88, 0.14), transparent 50%),
-    radial-gradient(ellipse 60% 45% at 70% 92%, rgba(16, 21, 28, 0.06), transparent 55%),
-    linear-gradient(165deg, #f7fafc 0%, #e8eef3 42%, #dce7ee 100%);
+    linear-gradient(125deg, #f4f5f7 0%, #e8eaee 38%, #d9dde4 100%),
+    repeating-linear-gradient(
+      -18deg,
+      transparent,
+      transparent 46px,
+      rgba(18, 20, 26, 0.025) 46px,
+      rgba(18, 20, 26, 0.025) 47px
+    );
 }
 
 .site-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
-  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.04;
   mix-blend-mode: multiply;
   pointer-events: none;
 }
 
+.hero-geometry {
+  background:
+    linear-gradient(160deg, rgba(18, 20, 26, 0.92) 0%, rgba(18, 20, 26, 0.78) 55%, rgba(211, 84, 0, 0.55) 100%),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 28px,
+      rgba(240, 241, 243, 0.06) 28px,
+      rgba(240, 241, 243, 0.06) 29px
+    );
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+}
+
 @keyframes rise-in {
   from {
-    opacity: 0;
-    transform: translateY(1.1rem);
+    opacity: 0.35;
+    transform: translateY(0.85rem);
   }
   to {
     opacity: 1;
@@ -57,14 +82,14 @@ body {
   }
 }
 
-@keyframes image-in {
+@keyframes plane-in {
   from {
-    opacity: 0;
-    transform: scale(1.06);
+    opacity: 0.2;
+    transform: translateX(2.5rem);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: translateX(0);
   }
 }
 
@@ -78,35 +103,29 @@ body {
 }
 
 .anim-rise {
-  opacity: 0;
-  animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.anim-image {
-  opacity: 0;
-  animation: image-in 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.anim-plane {
+  animation: plane-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .anim-rule {
-  transform: scaleX(0);
   transform-origin: left center;
-  animation: rule-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: rule-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .delay-1 {
-  animation-delay: 0.12s;
+  animation-delay: 0.08s;
 }
 .delay-2 {
-  animation-delay: 0.28s;
+  animation-delay: 0.16s;
 }
 .delay-3 {
-  animation-delay: 0.42s;
+  animation-delay: 0.24s;
 }
 .delay-4 {
-  animation-delay: 0.58s;
-}
-.delay-5 {
-  animation-delay: 0.72s;
+  animation-delay: 0.32s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -115,7 +134,7 @@ body {
   }
 
   .anim-rise,
-  .anim-image,
+  .anim-plane,
   .anim-rule {
     animation: none;
     opacity: 1;
