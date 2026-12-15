@@ -10,7 +10,7 @@ export function Hero() {
         aria-hidden
       />
 
-      <div className="relative mx-auto flex min-h-[100svh] max-w-5xl flex-col justify-center px-6 py-24 sm:px-10 lg:px-14 xl:px-16">
+      <div className="relative mx-auto flex min-h-[100svh] max-w-5xl flex-col justify-center px-6 pb-24 pt-32 sm:px-10 lg:px-14 xl:px-16">
         <p className="anim-rise font-[family-name:var(--font-display)] text-[clamp(3rem,10vw,6rem)] font-bold leading-[0.9] tracking-[-0.045em] text-[var(--ink)]">
           {profile.name}
         </p>
@@ -41,10 +41,10 @@ export function Hero() {
             LinkedIn
           </a>
           <a
-            href="#experience"
+            href="/blog"
             className="inline-flex items-center justify-center px-2 py-3 text-sm font-semibold tracking-wide text-[var(--ink-soft)] underline decoration-[var(--fog)] underline-offset-4 transition hover:text-[var(--pine-deep)] hover:decoration-[var(--pine)]"
           >
-            See experience
+            Writing
           </a>
         </div>
       </div>
