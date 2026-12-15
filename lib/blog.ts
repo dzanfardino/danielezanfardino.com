@@ -55,9 +55,34 @@ export function getAllPosts(options?: { includeDrafts?: boolean }): BlogPostMeta
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
+function isSafeSlug(slug: string): boolean {
+  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(slug);
+}
+
+function resolvePostPath(slug: string): string | null {
+  if (!isSafeSlug(slug)) {
+    return null;
+  }
+
+  const known = new Set(getPostSlugs());
+  if (!known.has(slug)) {
+    return null;
+  }
+
+  const postsRoot = path.resolve(postsDirectory);
+  const fullPath = path.resolve(postsDirectory, `${slug}.md`);
+  const relative = path.relative(postsRoot, fullPath);
+
+  if (relative.startsWith("..") || path.isAbsolute(relative)) {
+    return null;
+  }
+
+  return fullPath;
+}
+
 export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
-  const fullPath = path.join(postsDirectory, `${slug}.md`);
-  if (!fs.existsSync(fullPath)) {
+  const fullPath = resolvePostPath(slug);
+  if (!fullPath || !fs.existsSync(fullPath)) {
     return null;
   }
 
